@@ -1,56 +1,28 @@
-// This is a simple JavaScript file that adds interactivity to the HTML page
-// It defines a function to show an alert when a link is clicked
-function sayHello() {
-    alert("Hello, world from javascript!");
-}
-// This function will be called when the link is clicked
-// It shows an alert with a message
-// Ensure the DOM is fully loaded before attaching the event listener
-document.addEventListener("DOMContentLoaded", function() {
-    const link = document.getElementById("hello-link");
-    if (!link) {
-        console.error("Link with ID 'hello-link' not found.");
-        return;
-    }
-    link.addEventListener("click", function(event) {
-        event.preventDefault(); // Prevent the default link behavior
-        sayHello();
-    });
-});
+const form = document.getElementById("lineup");
+form.addEventListener("submit", myLineUp);
 
-async function getRandomJoke() {
-    return fetch('https://icanhazdadjoke.com/', {
-        headers: {
-            'Accept': 'text/plain'
+function myLineUp(event) {
+    event.preventDefault();
+
+    const status = form.elements["status"].value;
+    console.log("Status:", status);
+
+    const date = form.elements["gameDate"].value;
+    console.log("Date:", date);
+
+    const players = form.elements["players"];
+    const selectedPlayers = [];
+    for (let i = 0; i < players.length; i++) {
+        if (players[i].checked) {
+            selectedPlayers.push(players[i].value);
         }
-    })
-    .then(response => {
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-        return response.text();
-    })
-    .catch(error => {
-        console.error('There was a problem fetching the joke:', error);
-        return "Failed to fetch a joke. Please try again later.";
-    });
-}
-
-document.addEventListener("DOMContentLoaded", function() {
-    const jokeButton = document.getElementById("joke-button");
-    if (!jokeButton) {
-        console.error("Button with ID 'joke-button' not found.");
-        return;
     }
-    jokeButton.addEventListener("click", async function() {
+    console.log("Players:", selectedPlayers);
 
-            const jokeDisplay = document.getElementById("joke-display");
-            if (!jokeDisplay) {
-                console.error("Element with ID 'joke-display' not found.");
-                return;
-            }
-            jokeDisplay.textContent = "Loading joke...";
-            const joke = await getRandomJoke();
-            jokeDisplay.textContent = joke;
-    });
-});
+    const playersStr = selectedPlayers.length > 0 ? selectedPlayers.join(", ") : "None";
+    const output =
+        "Status: " + status + "<br>" +
+        "Date: " + date + "<br>" +
+        "Players: " + playersStr + "<br>";
+    document.getElementById("results").innerHTML = output;
+}
